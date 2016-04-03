@@ -41,3 +41,11 @@ sudo ./dpdk-2.2.0/tools/dpdk_nic_bind.py -u 0000:03:00.0
 # Bind your NIC driver for DPDK
 sudo ./dpdk-2.2.0/tools/dpdk_nic_bind.py -b igb_uio 0000:03:00.0
 ```
+
+
+## Run a program with DPDK
+```
+sudo LKL_HIJACK_NET_IFTYPE=dpdk LKL_HIJACK_NET_IFPARAMS=dpdk0 \
+ LKL_HIJACK_NET_IP=192.168.209.39 LKL_HIJACK_NET_NETMASK_LEN=24 \
+ ./bin/lkl-hijack.sh ping 192.168.209.1
+```
